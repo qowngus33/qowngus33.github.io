@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juhyun Bae — Curriculum Vitae</title>
+<style>
+@page {size:A4; margin:16mm 18mm}
+body {margin:0; color:#252522; font:10.5pt/1.38 "Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,p {margin:0}
+h1 {font-size:31pt; letter-spacing:-1.5px}
+h2 {font-size:15pt; letter-spacing:-.5px; border-top:1px solid; padding:7pt 0 0; margin:15pt 0 6pt}
+h3 {font-size:11pt; margin:9pt 0 1pt}
+a {color:inherit; text-underline-offset:2px}
+p {color:#484842; margin-top:2pt}
+aside {float:right; color:#97351b; font-size:9.5pt; padding-top:1pt}
+section+section {break-before:page}
+header {display:flex; align-items:center; justify-content:space-between}
+header p {text-align:right}
+@media screen {
+  body {max-width:760px; margin:4vw auto; padding:0 5%; background:#faf9f5; font-size:16px}
+  nav {display:flex; justify-content:space-between; align-items:center; padding-bottom:25px}
+  button {background:none; font:inherit; border:none; text-decoration:underline; cursor:pointer; color:#97351b}
+  section+section {margin-top:34px}
+}
+@media screen and (max-width:700px) {
+  aside {float:none; margin-top:16px}
+  h3 {margin-top:4px}
+  header {display:block}
+  header p {text-align:left}
+}
+@media print {nav {display:none}}
+</style>
+<nav><a href="../../index.html">Juhyun Bae</a><button type="button" onclick="window.print()">Print / Save PDF</button></nav>
+<section>
+<header><h1>Juhyun Bae</h1><p><a href="mailto:qowngus33@gmail.com">qowngus33@gmail.com</a><br><a href="https://qowngus33.github.io/">qowngus33.github.io</a></p></header>
+<p>Image restoration, computational photography and learning-based data augmentation</p>
+<h2>Education</h2>
+<aside>Mar. 2025 – Feb. 2027 (expected)</aside><h3>Korea University</h3>
+<p>M.S. candidate in Electrical Engineering, Deep Image Processing Lab<br>Advisor: Prof. Seung-Won Jung</p>
+<aside>Mar. 2020 – Feb. 2025</aside><h3>Seoul National University of Science and Technology</h3>
+<p>B.S. in Computer Science and Engineering · Valedictorian (1st in department) · GPA 4.37 / 4.50</p>
+<h2>Experience</h2>
+<aside>Nov. 2026 – Present</aside><h3>NAVER Cloud</h3>
+<p>ML Engineer Intern · Multimodal Generation</p>
+<aside>Mar. 2025 – Present</aside><h3>Korea University</h3>
+<p>Graduate Researcher · Deep Image Processing Lab</p>
+<aside>Feb. 2024 – Nov. 2024</aside><h3>SeoulTech</h3>
+<p>Undergraduate Researcher · Computer Vision Laboratory</p>
+<aside>Feb. 2023 – Sep. 2023</aside><h3>KIST</h3>
+<p>Undergraduate Research Intern · Center for Artificial Intelligence</p>
+<h2>Publications</h2>
+<h3><a href="https://openreview.net/forum?id=JKleuAE2gx">Trajectory-aware Differentiable Blur Augmentation for Image Deblurring</a></h3>
+<p><b>Juhyun Bae*</b>, Sejin Park*, Seung-Won Jung · * Equal contribution<br>International Conference on Learning Representations (ICLR) 2027 · Accepted</p>
+<h3><a href="https://doi.org/10.1002/jsid.70027">DnSAD: Defocus and Spatially Adaptive Deblurring for Mura Compensation in Display Panels</a></h3>
+<p>Geon-Ho Park*, <b>Juhyun Bae*</b>, Jinah Kim, Changeui Hong, Seung-Won Jung · * Equal contribution<br>Journal of the Society for Information Display, 34(3), 99–108, 2026</p>
+<h3><a href="https://doi.org/10.1109/LSP.2025.3621115">Intrinsic Decomposition-Based Curriculum Learning for Low-Light Image Enhancement</a></h3>
+<p>Jinah Kim, Geon-Ho Park, <b>Juhyun Bae</b>, Seung-Won Jung<br>IEEE Signal Processing Letters, 32, 4019–4023, 2025</p>
+<h3>Domestic conference papers</h3>
+<p><b>Juhyun Bae</b> et al. Layer-wise Embedding Analysis of Multimodal Language Model Decoders for Visual Information Processing. IEIE, 2025.</p>
+<p><b>Juhyun Bae</b>, Y. Sung, Y. Yuk, H. Jang. Chatbot for Diagnosis of Pet Diseases. KIPS, 2022.</p>
+</section>
+<section>
+<header><strong>Juhyun Bae</strong><p>Curriculum vitae &nbsp; / &nbsp; December 2026</p></header>
+<h2>Selected research</h2>
+<aside>2026 – Present</aside><h3>Trajectory-aware blur augmentation</h3>
+<p>Modeled global camera motion and local object motion separately to synthesize motion blur. Trained a differentiable augmentation model jointly with a deblurring network.</p>
+<p>With 10% of the GoPro training data, augmentation improved MIMO-UNet+ PSNR from 28.92 to 31.37 dB on GoPro and from 26.71 to 28.98 dB on HIDE.</p>
+<aside>2025 – 2026</aside><h3>Spatially adaptive deblurring for display inspection</h3>
+<p>Developed DnSAD with LG Display to correct spatially varying defocus in OLED panel images. Combined measured point spread functions, deep Wiener deconvolution and spatial attention to recover fine mura patterns. The model achieved 36.41 dB PSNR on real OLED panels.</p>
+<aside>2024</aside><h3>Machine learning force fields</h3>
+<p>Predicted molecular energies and forces with MACE and used Gaussian process regression to estimate uncertainty for out-of-distribution samples. Optimized an ensemble that reduced the EF score from 5.56 to 2.66 in the Samsung AI Challenge.</p>
+<aside>2024</aside><h3>Image aesthetics and captioning</h3>
+<p>Adapted Q-Align to predict aesthetic scores and generate descriptions. Combined hidden states for score prediction and used CLIP to filter caption training data.</p>
+<aside>2023</aside><h3>Vision-based safety equipment inspection</h3>
+<p>Built a two-stage YOLOv7 and EfficientNet pipeline for a laboratory access-control kiosk at KIST. Reduced latency from 71 to 19 milliseconds with TensorRT.</p>
+<h2>Grants and honors</h2>
+<aside>Sep. 2026 – Present</aside><h3>NRF Master’s Student Research Grant</h3>
+<p>Trajectory-aware differentiable blur augmentation for image deblurring</p>
+<aside>2024</aside><h3>Samsung AI Challenge</h3>
+<p>2nd place, Machine Learning Force Fields</p>
+<aside>2022</aside><h3>Hanium ICT Mentoring Project Contest</h3>
+<p>Honorable mention</p>
+<aside>2022</aside><h3>SeoulTech DDR Camp</h3>
+<p>1st place</p>
+<aside>2021 – 2023</aside><h3>SeoulTech Academic Excellence Scholarship</h3>
+<p>Full tuition in Spring 2021 and half tuition in Fall 2021, Fall 2022 and Spring 2023</p>
+<h2>Skills and languages</h2>
+<p>Python, C++, PyTorch, distributed training, mixed precision, TensorRT, Linux, Git</p>
+<p>Korean (native), English (OPIc IM2)</p>
+</section>
+</html>

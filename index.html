@@ -1,252 +1,121 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Juhyun Bae — Computer vision researcher focused on image restoration, computational photography, and data augmentation." />
-  <meta name="theme-color" content="#ffffff" />
-  <title>Juhyun Bae — Research Portfolio</title>
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juhyun Bae — Computer Vision</title>
+  <meta name="description" content="Juhyun Bae, M.S. candidate at Korea University and ML Engineer Intern at NAVER Cloud. Research in image restoration and computational photography.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/main.js"></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="#top">Juhyun Bae</a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-        <a class="game-mode-link" href="game.html" aria-label="Open the interactive career game">▶ Game Mode</a>
-      </nav>
+<body id="top">
+<header>
+  <a class="brand" href="#top"><span aria-hidden="true"></span>Juhyun Bae</a>
+  <nav aria-label="Main">
+    <a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="assets/docs/Juhyun_Bae_CV.html">CV</a>
+  </nav>
+</header>
+<main>
+  <section id="about">
+    <img src="assets/images/profile.png" width="414" height="414" alt="Juhyun Bae">
+    <div>
+      <h1>Juhyun Bae <span lang="ko">배주현</span></h1>
+      <p>I work on image restoration and computational photography. I use camera and object motion to teach models how to undo blur.</p>
+      <p>I’m an M.S. candidate in the Deep Image Processing Lab at Korea University, advised by Prof. Seung-Won Jung, and an ML Engineer Intern at NAVER Cloud.</p>
+      <div class="links"><a href="mailto:qowngus33@gmail.com">Email</a><a href="https://github.com/qowngus33">GitHub</a><a href="assets/docs/Juhyun_Bae_CV.html">CV</a></div>
     </div>
-  </header>
-
-  <main id="top">
-    <section class="hero shell">
-      <div class="hero-copy">
-        <p class="kicker">M.S. Candidate · Electrical Engineering · Korea University</p>
-        <h1>Juhyun Bae</h1>
-        <p class="hero-role">Computer Vision Researcher</p>
-        <p class="hero-lede">
-          I work on <strong>image restoration</strong>, <strong>computational photography</strong>, and
-          <strong>data augmentation</strong>, with an emphasis on physically grounded image formation and
-          robust deep-learning systems for real-world imaging problems.
-        </p>
-        <div class="hero-links">
-          <a class="primary-link" href="#research">View research</a>
-          <a href="assets/docs/Juhyun_Bae_Research_Portfolio.pdf" target="_blank" rel="noopener">Portfolio PDF ↗</a>
-          <a href="assets/docs/Juhyun_Bae_Career_Description.pdf" target="_blank" rel="noopener">Career Description ↗</a>
-          <a href="assets/docs/Juhyun_Bae_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
-        </div>
-      </div>
-      <aside class="profile-card">
-        <img src="assets/images/profile.png" alt="Portrait of Juhyun Bae" />
-        <div>
-          <p><strong>Deep Image Processing Lab</strong><br>Korea University</p>
-          <p class="muted">Advisor: Prof. Seung-Won Jung</p>
-        </div>
-      </aside>
-    </section>
-
-    <section class="summary shell" aria-label="Research summary">
+  </section>
+  <section id="news" class="ledger">
+    <h2>News</h2>
+    <div>
+      <p><time datetime="2026-12">Dec. 2026</time><span>Our <a href="https://openreview.net/forum?id=JKleuAE2gx">paper on trajectory-aware blur augmentation</a> was accepted at ICLR 2027.</span></p>
+      <p><time datetime="2026-11">Nov. 2026</time><span>I joined NAVER Cloud as an ML Engineer Intern.</span></p>
+      <p><time datetime="2026-09">Sep. 2026</time><span>I received the NRF Master’s Student Research Grant for my work on blur augmentation.</span></p>
+    </div>
+  </section>
+  <section id="research">
+    <h2>Selected research</h2>
+    <article>
       <div>
-        <span class="summary-label">Research Focus</span>
-        <p>Image Restoration · Computational Photography · Data Augmentation · Computer Vision</p>
+        <small>01 &nbsp; / &nbsp; ICLR 2027 · Co-first author</small>
+        <h3>Learning how motion shapes blur</h3>
+        <p>We model camera shake and local object motion separately. By changing their trajectories during training, we generate new blur patterns from the same sharp image.</p>
+        <p>With 10% of GoPro training data, MIMO-UNet+ improved from 28.92 to 31.37 dB on GoPro and from 26.71 to 28.98 dB on HIDE (PSNR).</p>
+        <a href="https://openreview.net/forum?id=JKleuAE2gx">OpenReview</a>
       </div>
+      <figure>
+        <a href="assets/images/trajectory-results.jpg"><img src="assets/images/trajectory-results.jpg" alt="Original and augmented motion paths with corresponding blurred street scenes"></a>
+        <a href="assets/images/trajectory-diversity.jpg">Trajectory diversity</a>
+        <a href="assets/images/trajectory-evolution.jpg">Training progression</a>
+        <a href="assets/images/trajectory-reblur.png">Reblur model</a>
+        <a href="assets/images/trajectory-augmentation.png">Augmentation model</a>
+        <figcaption>Original and augmented trajectories</figcaption>
+      </figure>
+    </article>
+    <article>
       <div>
-        <span class="summary-label">Selected Achievements</span>
-        <p>NRF Master's Student Research Grant 2026 · JSID 2026 Co-first Author · IEEE SPL 2025 · Samsung AI Challenge 2024, 2nd Place</p>
+        <small>02 &nbsp; / &nbsp; JSID 2026 · Co-first author</small>
+        <h3>Recovering fine detail in OLED panels</h3>
+        <p>Defocus varies across a photographed display. DnSAD uses measured point spread functions and spatial attention to recover subtle brightness variations known as mura.</p>
+        <p>On real OLED panels, DnSAD achieved 36.41 dB PSNR and an MAE-MURA of 0.6474.</p>
+        <a href="https://doi.org/10.1002/jsid.70027">Journal article</a>
       </div>
-    </section>
-
-    <section id="research" class="section shell">
-      <div class="section-title">
-        <p class="kicker">Selected Research</p>
-        <h2>Research & Projects</h2>
-      </div>
-
-      <article class="project featured-project">
-        <div class="project-content">
-          <div class="project-meta">2026 — Present · NRF Master's Student Research Grant · Target: ICLR 2027</div>
-          <h3>Trajectory-aware Differentiable Blur Augmentation for Image Deblurring</h3>
-          <p>
-            A trajectory-aware reblur and augmentation framework that models global camera motion and spatially
-            varying local object motion. Learnable trajectory perturbations are optimized through the deblurring
-            objective to generate challenging but controlled training samples.
-          </p>
-          <ul>
-            <li>Designed compact global–local motion representations and differentiable blur synthesis.</li>
-            <li>Built the end-to-end training pipeline with mixed precision and distributed training.</li>
-            <li>Evaluated limited-data generalization on GoPro and HIDE across deblurring settings.</li>
-          </ul>
-          <div class="metrics">
-            <div><strong>+2.45 dB</strong><span>GoPro 10% vs. baseline</span></div>
-            <div><strong>31.37 dB</strong><span>GoPro 10% PSNR</span></div>
-            <div><strong>28.98 dB</strong><span>HIDE, 10% training</span></div>
-          </div>
-        </div>
-        <figure class="project-figure">
-          <img src="assets/images/trajectory-diversity.jpg" alt="Trajectory diversity comparison" loading="lazy" />
-          <figcaption>Trajectory-space coverage and blur augmentation examples.</figcaption>
-        </figure>
+      <figure>
+        <a href="assets/images/dnsad-results.jpg"><img loading="lazy" src="assets/images/dnsad-results.jpg" alt="Comparison of display mura recovery across deblurring methods"></a>
+        <a href="assets/images/dnsad-framework.jpg">DnSAD framework</a>
+        <figcaption>Display panel reconstruction</figcaption>
+      </figure>
+    </article>
+    <details>
+      <summary>Earlier projects <span>2023 – 2024</span></summary>
+      <article><div><small>2024 &nbsp; / &nbsp; Samsung AI Challenge · 2nd place</small><h3>Machine learning force fields</h3><p>I used MACE to predict molecular energies and forces, then estimated uncertainty on unfamiliar structures with Gaussian process regression. The ensemble reduced the EF score from 5.56 to 2.66.</p></div>
+      <figure><a href="assets/images/mlff-framework.jpg"><img loading="lazy" src="assets/images/mlff-framework.jpg" alt="MACE prediction and uncertainty estimation pipeline"></a><a href="assets/images/mlff-architecture.png">Architecture</a><figcaption>Energy and force prediction</figcaption></figure></article>
+      <article><div><small>2024 &nbsp; / &nbsp; SeoulTech</small><h3>Image aesthetics and captioning</h3><p>I adapted Q-Align to score photographs and describe their visual qualities in words. The model achieved a rank correlation of 0.783 and a Pearson correlation of 0.782 with human ratings.</p></div>
+      <figure><a href="assets/images/IAA-framework.png"><img loading="lazy" src="assets/images/IAA-framework.png" alt="Joint aesthetic scoring and caption generation model"></a><figcaption>Multitask vision-language model</figcaption></figure></article>
+      <article><div><small>2023 &nbsp; / &nbsp; KIST</small><h3>Laboratory safety inspection</h3><p>I trained a two-stage system to check protective equipment at a laboratory entrance. Optimizing the pipeline with TensorRT cut latency from 71 to 19 milliseconds.</p></div>
+      <figure><a href="assets/images/ppe-framework.jpg"><img loading="lazy" src="assets/images/ppe-framework.jpg" alt="YOLOv7 detection followed by equipment classification"></a><figcaption>Real-time inspection pipeline</figcaption></figure></article>
+    </details>
+  </section>
+  <section id="publications" class="ledger">
+    <h2>Publications</h2>
+    <div>
+      <article><small>ICLR 2027 · Accepted</small>
+        <h3><a href="https://openreview.net/forum?id=JKleuAE2gx">Trajectory-aware Differentiable Blur Augmentation for Image Deblurring</a></h3>
+        <p><b>Juhyun Bae*</b>, Sejin Park*, Seung-Won Jung</p><p>* Equal contribution</p>
       </article>
-
-      <article class="project">
-        <div class="project-content">
-          <div class="project-meta">2025 — 2026 · JSID 2026 · Co-first Author</div>
-          <h3>DnSAD: Defocus and Spatially Adaptive Deblurring</h3>
-          <p>
-            Developed for an LG Display industry-academia project to restore spatially varying defocus blur in
-            display mura inspection. The method uses measured PSF maps, spatial attention, and multi-scale refinement
-            to recover fine mura structures.
-          </p>
-          <ul>
-            <li>Extended deep Wiener deconvolution to multiple spatially varying PSFs.</li>
-            <li>Introduced mask-guided spatial attention and coarse-to-fine refinement.</li>
-            <li>Constructed and evaluated a real-world OLED panel dataset with measured PSFs.</li>
-          </ul>
-          <div class="metrics compact">
-            <div><strong>36.41 dB</strong><span>Real-world OLED PSNR</span></div>
-            <div><strong>0.6474</strong><span>Lowest MAE-MURA</span></div>
-          </div>
-        </div>
-        <figure class="project-figure">
-          <img src="assets/images/dnsad-framework.jpg" alt="DnSAD framework" loading="lazy" />
-          <figcaption>PSF-aware spatially adaptive deblurring framework.</figcaption>
-        </figure>
+      <article><small>Journal of the Society for Information Display · 2026</small>
+        <h3><a href="https://doi.org/10.1002/jsid.70027">DnSAD: Defocus and Spatially Adaptive Deblurring for Mura Compensation in Display Panels</a></h3>
+        <p>Geon-Ho Park*, <b>Juhyun Bae*</b>, Jinah Kim, Changeui Hong, Seung-Won Jung</p><p>* Equal contribution</p>
       </article>
-
-      <article class="project">
-        <div class="project-content">
-          <div class="project-meta">2024 · Samsung AI Challenge · 2nd Place</div>
-          <h3>Machine Learning Force Fields</h3>
-          <p>
-            Built a MACE-based molecular energy and force prediction system and a Gaussian Process Regression
-            framework for out-of-distribution uncertainty estimation.
-          </p>
-          <ul>
-            <li>Optimized model configuration through architecture and hyperparameter exploration.</li>
-            <li>Designed weighted ensemble strategies for stronger generalization.</li>
-            <li>Evaluated Gaussian Process kernels for OOD uncertainty estimation.</li>
-          </ul>
-          <div class="metrics compact">
-            <div><strong>5.56 → 2.66</strong><span>EF Score</span></div>
-            <div><strong>0.9994</strong><span>OOD AUROC</span></div>
-          </div>
-        </div>
-        <figure class="project-figure">
-          <img src="assets/images/mlff-framework.jpg" alt="Machine learning force field framework" loading="lazy" />
-          <figcaption>MACE-based prediction and GPR uncertainty framework.</figcaption>
-        </figure>
+      <article><small>IEEE Signal Processing Letters · 2025</small>
+        <h3><a href="https://doi.org/10.1109/LSP.2025.3621115">Intrinsic Decomposition-Based Curriculum Learning for Low-Light Image Enhancement</a></h3>
+        <p>Jinah Kim, Geon-Ho Park, <b>Juhyun Bae</b>, Seung-Won Jung</p>
       </article>
-
-      <article class="project">
-        <div class="project-content">
-          <div class="project-meta">2024 · Undergraduate Research · Multi-modal LLM</div>
-          <h3>Image Aesthetics Assessment & Captioning</h3>
-          <p>
-            Extended Q-ALIGN into a multi-task multimodal LLM that jointly predicts aesthetic scores and generates
-            natural-language aesthetic descriptions.
-          </p>
-          <ul>
-            <li>Implemented LLaMA2 hidden-state-based MOS prediction, caption generation, and LoRA fine-tuning.</li>
-            <li>Improved score prediction with hidden-state aggregation and hyperparameter optimization.</li>
-            <li>Improved captioning through beam search and CLIP-based dataset purification.</li>
-          </ul>
-          <div class="metrics compact">
-            <div><strong>0.783</strong><span>SRCC</span></div>
-            <div><strong>0.782</strong><span>PLCC</span></div>
-          </div>
-        </div>
-        <figure class="project-figure">
-          <img src="assets/images/IAA-framework.png" alt="IAA & Captioning framework" loading="lazy" />
-          <figcaption>Multi-task vision-language framework for image aesthetics assessment and captioning.</figcaption>
-        </figure>
-      </article>
-
-      <article class="project">
-        <div class="project-content">
-          <div class="project-meta">2023 · KIST AI·Robot Institute · Research Intern</div>
-          <h3>Vision-based Safety Equipment Inspection</h3>
-          <p>
-            Developed an end-to-end real-time PPE inspection system, from dataset construction and detection/classification
-            to TensorRT acceleration and deployment in a laboratory access-control kiosk.
-          </p>
-          <ul>
-            <li>Built a 17K-image PPE dataset and structured collection pipeline.</li>
-            <li>Developed a multi-stage YOLOv7 + EfficientNet vision pipeline.</li>
-            <li>Optimized inference with TensorRT and integrated the system into a working kiosk.</li>
-          </ul>
-          <div class="metrics compact">
-            <div><strong>92.2 → 98.0</strong><span>Detection mAP</span></div>
-            <div><strong>71 → 19 ms</strong><span>Total latency</span></div>
-          </div>
-        </div>
-        <figure class="project-figure">
-          <img src="assets/images/ppe-framework.jpg" alt="PPE inspection pipeline" loading="lazy" />
-          <figcaption>Multi-stage PPE inspection and classification pipeline.</figcaption>
-        </figure>
-      </article>
-    </section>
-
-    <section id="publications" class="section shell">
-      <div class="section-title">
-        <p class="kicker">Publications</p>
-        <h2>Selected Publications</h2>
-      </div>
-      <div class="publication-list">
-        <article>
-          <span class="year">2026</span>
-          <div><h3>DnSAD: Defocus and Spatially Adaptive Deblurring for Mura Compensation in Display Panels</h3><p>Journal of the Society for Information Display · Co-first Author</p></div>
-        </article>
-        <article>
-          <span class="year">2025</span>
-          <div><h3>Intrinsic Decomposition-based Low-Light Image Enhancement</h3><p>IEEE Signal Processing Letters</p></div>
-        </article>
-        <article>
-          <span class="year">Ongoing</span>
-          <div><h3>Trajectory-aware Differentiable Blur Augmentation for Image Deblurring</h3><p>Target Venue: ICLR 2027</p></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="experience" class="section shell split-section">
-      <div class="section-title">
-        <p class="kicker">Background</p>
-        <h2>Education & Experience</h2>
-      </div>
-      <div class="background-grid">
-        <div>
-          <h3>Education</h3>
-          <div class="entry"><span>Mar. 2025 — Present</span><strong>Korea University</strong><p>M.S. Candidate in Electrical Engineering<br>Deep Image Processing Lab</p></div>
-          <div class="entry"><span>Mar. 2020 — Feb. 2025</span><strong>Seoul National University of Science and Technology</strong><p>B.S. in Computer Science and Engineering<br>GPA 4.37 / 4.50 · Valedictorian</p></div>
-        </div>
-        <div>
-          <h3>Technical Strengths</h3>
-          <div class="skill-line"><strong>Deep Learning</strong><span>PyTorch · CUDA · Distributed Training</span></div>
-          <div class="skill-line"><strong>Models</strong><span>CNN · Transformer · GNN · Vision-Language Models</span></div>
-          <div class="skill-line"><strong>Optimization</strong><span>TensorRT · Hyperparameter Optimization · Ensemble Learning</span></div>
-          <div class="skill-line"><strong>Development</strong><span>Python · Docker · Linux · Git</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="contact shell">
-      <div>
-        <p class="kicker">Contact</p>
-        <h2>Get in touch</h2>
-        <p class="muted">For research, internship, or collaboration inquiries.</p>
-      </div>
-      <a class="email" href="mailto:qowngus33@gmail.com">qowngus33@gmail.com ↗</a>
-    </section>
-  </main>
-
-  <footer class="shell">
-    <p>© <span id="year"></span> Juhyun Bae</p>
-    <p>Seoul, Korea</p>
-  </footer>
-
-  <script src="assets/js/main.js"></script>
+    </div>
+  </section>
+  <section id="experience" class="ledger">
+    <h2>Experience</h2>
+    <div>
+      <article><small>Nov. 2026 – Present</small><h3>NAVER Cloud</h3><p>ML Engineer Intern · Multimodal Generation</p></article>
+      <article><small>Mar. 2025 – Present</small><h3>Korea University</h3><p>Graduate Researcher · Deep Image Processing Lab</p></article>
+      <article><small>Feb. 2024 – Nov. 2024</small><h3>SeoulTech</h3><p>Undergraduate Researcher · Computer Vision Laboratory</p></article>
+      <article><small>Feb. 2023 – Sep. 2023</small><h3>KIST</h3><p>Undergraduate Research Intern · Center for Artificial Intelligence</p></article>
+    </div>
+  </section>
+  <section class="ledger">
+    <h2>Education</h2>
+    <div>
+      <article><small>Mar. 2025 – Feb. 2027 (expected)</small><h3>Korea University</h3><p>M.S. candidate in Electrical Engineering</p></article>
+      <article><small>Mar. 2020 – Feb. 2025</small><h3>Seoul National University of Science and Technology</h3><p>B.S. in Computer Science and Engineering · Valedictorian · GPA 4.37 / 4.50</p></article>
+    </div>
+  </section>
+  <section id="contact" class="ledger">
+    <h2>Contact</h2>
+    <div><a href="mailto:qowngus33@gmail.com">qowngus33@gmail.com</a>
+      <div class="links"><a href="assets/docs/Juhyun_Bae_CV.html">CV</a><a href="assets/docs/Juhyun_Bae_Research_Portfolio.pdf">Portfolio (Sep. 2026)</a><a href="assets/docs/Juhyun_Bae_Career_Description.pdf">Career description (Aug. 2026)</a></div>
+    </div>
+  </section>
+</main>
+<footer><span>© <span id="year">2026</span> Juhyun Bae</span><a href="game.html">Game mode</a><a href="#top">Back to top</a></footer>
 </body>
 </html>
