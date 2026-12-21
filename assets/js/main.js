@@ -1,14 +1,79 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const controls = document.querySelector('.scenes');
-const comparison = document.querySelector('.comparison');
-const scenes = controls.querySelectorAll('button');
+const viewer = document.querySelector('#viewer');
+const canvas = viewer.querySelector('.canvas');
+const large = canvas.querySelector('img');
+const zoom = document.querySelector('#zoom');
+let activeGallery;
 
-function showScene(button) {
-  scenes.forEach(scene => scene.setAttribute('aria-pressed', String(scene === button)));
-  comparison.style.setProperty('--row', button.dataset.row);
-  comparison.setAttribute('aria-label', button.textContent + '. Compare the input, our reconstruction and ground truth. Open the full GoPro figure.');
+function setZoom(enabled) {
+  large.classList.toggle('zoomed', enabled);
+  zoom.textContent = enabled ? 'Zoom out' : 'Zoom in';
+  canvas.scrollTo(0, 0);
 }
 
-scenes.forEach(button => button.addEventListener('click', () => showScene(button)));
-controls.hidden = false;
+function displayLarge() {
+  const item = activeGallery.querySelector('[aria-current]');
+  setZoom(false);
+  viewer.querySelector('.tools span').textContent = 'Fig. ' + item.dataset.number;
+  viewer.querySelector('.tools a').href = item.href;
+  viewer.querySelector('p').textContent = item.dataset.caption;
+  large.src = item.href;
+  large.alt = item.dataset.caption;
+}
+
+function selectFigure(gallery, item) {
+  const link = gallery.querySelector('.enlarge');
+  const image = link.querySelector('img');
+  const { number, caption, width, height } = item.dataset;
+  gallery.querySelector('[aria-current]').removeAttribute('aria-current');
+  item.setAttribute('aria-current', 'true');
+  link.href = item.href;
+  link.setAttribute('aria-label', 'Enlarge figure ' + number);
+  image.width = Number(width);
+  image.height = Number(height);
+  image.alt = caption;
+  image.src = item.href;
+  gallery.querySelector('figcaption b').textContent = 'Fig. ' + number;
+  gallery.querySelector('figcaption span').textContent = caption;
+}
+
+document.querySelectorAll('.gallery').forEach(gallery => {
+  gallery.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.matches('.choices a')) {
+      event.preventDefault();
+      selectFigure(gallery, link);
+    } else if (viewer.showModal) {
+      event.preventDefault();
+      activeGallery = gallery;
+      displayLarge();
+      viewer.showModal();
+    }
+  });
+});
+
+function step(delta) {
+  const items = [...activeGallery.querySelectorAll('.choices a')];
+  const index = items.findIndex(item => item.hasAttribute('aria-current'));
+  selectFigure(activeGallery, items[(index + delta + items.length) % items.length]);
+  displayLarge();
+}
+
+viewer.querySelectorAll('[data-step]').forEach(button => {
+  button.addEventListener('click', () => step(Number(button.dataset.step)));
+});
+viewer.addEventListener('keydown', event => {
+  if (large.classList.contains('zoomed')) return;
+  if (event.key === 'ArrowLeft') step(-1);
+  if (event.key === 'ArrowRight') step(1);
+});
+zoom.onclick = large.onclick = () => setZoom(!large.classList.contains('zoomed'));
+viewer.querySelector('[autofocus]').onclick = () => viewer.close();
+viewer.addEventListener('click', event => {
+  if (event.target !== viewer) return;
+  const rect = viewer.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+});

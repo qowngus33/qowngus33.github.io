@@ -36,28 +36,33 @@
         </div>
       </section>
       <section id="research">
-        <div class="publication-head">
-          <h2 id="publications">Selected publications</h2>
-            <div class="scenes" role="group" aria-label="Choose a GoPro scene" hidden>
-              <button type="button" aria-pressed="true" data-row="2">Street</button>
-              <button type="button" aria-pressed="false" data-row="1">Trees</button>
-              <button type="button" aria-pressed="false" data-row="0">Square</button>
-              <button type="button" aria-pressed="false" data-row="3">Traffic</button>
-            </div>
-        </div>
+        <h2 id="publications">Selected publications</h2>
         <article class="paper">
-          <figure class="gallery">
-            <a class="comparison" href="assets/images/gopro-comparison.png" aria-label="Street. Compare the input, our reconstruction and ground truth. Open the full GoPro figure.">
-              <span><span class="crop"><img src="assets/images/gopro-comparison.png" alt=""></span>GoPro</span>
-              <span><span class="crop"><img src="assets/images/gopro-comparison.png" alt=""></span>Input</span>
-              <span><span class="crop"><img src="assets/images/gopro-comparison.png" alt=""></span>Ours</span>
-              <span><span class="crop"><img src="assets/images/gopro-comparison.png" alt=""></span>Ground truth</span>
-            </a>
-          </figure>
           <div>
             <p class="by">ICLR 2027 · Accepted · Co-first author</p>
             <h3><a href="https://openreview.net/forum?id=JKleuAE2gx">Trajectory-aware Differentiable Blur Augmentation for Image Deblurring</a></h3>
             <p><b>Juhyun Bae*</b>, Sejin Park*, Seung-Won Jung</p>
+          </div>
+          <figure class="gallery" aria-label="Trajectory-aware blur augmentation">
+            <div class="choices" role="group" aria-label="Figures for Trajectory-aware blur augmentation">
+              <a href="assets/figures/iclr-1.png" data-number="1" data-width="2400" data-height="724"
+                data-caption="How changes in motion trajectories expand the range of training examples." aria-current="true">Overview</a>
+              <a href="assets/figures/iclr-2.png" data-number="2" data-width="2400" data-height="1383"
+                data-caption="Camera and object trajectories guide blur synthesis during deblurring training.">Method</a>
+              <a href="assets/figures/iclr-4.png" data-number="4" data-width="2400" data-height="923"
+                data-caption="Original and augmented trajectories with the resulting changes in motion blur.">Augmentation</a>
+              <a href="assets/figures/iclr-3.png" data-number="3" data-width="2400" data-height="1111"
+                data-caption="Deblurring results with and without augmentation, alongside the input and ground truth.">Results</a>
+              <a href="assets/figures/iclr-5.png" data-number="5" data-width="2400" data-height="895"
+                data-caption="How the learned trajectory and synthetic blur change over training iterations.">Analysis</a>
+              <a href="assets/images/gopro-comparison.png" data-number="8" data-width="2400" data-height="1540"
+                data-caption="Additional deblurring examples from the GoPro test set.">GoPro</a>
+            </div>
+            <a class="enlarge" href="assets/figures/iclr-1.png" aria-label="Enlarge figure 1">
+              <img src="assets/figures/iclr-1.png" width="2400" height="724" alt="How changes in motion trajectories expand the range of training examples." loading="lazy">
+            </a>
+            <figcaption aria-live="polite"><b>Fig. 1</b> <span>How changes in motion trajectories expand the range of training examples.</span></figcaption>
+          </figure>
             <div class="options"><a href="https://openreview.net/forum?id=JKleuAE2gx">OpenReview</a>
               <details>
                 <summary>Research details</summary>
@@ -71,35 +76,82 @@
                 </div>
               </details>
             </div>
-          </div>
         </article>
         <article class="paper">
-          <figure><a href="assets/images/dnsad-results.jpg"><img loading="lazy" src="assets/images/dnsad-results.jpg" alt="Comparison of display mura recovery across deblurring methods"></a>
-          </figure>
           <div>
             <p class="by">Journal of the Society for Information Display · 2026 · Co-first author</p>
             <h3><a href="https://doi.org/10.1002/jsid.70027">DnSAD: Defocus and Spatially Adaptive Deblurring for Mura Compensation in Display Panels</a></h3>
             <p>Geon-Ho Park*, <b>Juhyun Bae*</b>, Jinah Kim, Changeui Hong, Seung-Won Jung</p>
+          </div>
+          <figure class="gallery" aria-label="DnSAD">
+            <div class="choices" role="group" aria-label="Figures for DnSAD">
+              <a href="assets/figures/jsid-1.jpg" data-number="1" data-width="3465" data-height="1797"
+                data-caption="From a measured point spread function map to spatially adaptive deblurring and panel compensation." aria-current="true">Method</a>
+              <a href="assets/figures/jsid-2.jpg" data-number="2" data-width="3465" data-height="785"
+                data-caption="Synthetic point spread function maps with blurred images and their sharp references.">Data</a>
+              <a href="assets/figures/jsid-5.jpg" data-number="5" data-width="3465" data-height="1560"
+                data-caption="Deblurring methods compared on a synthetic example from Flickr2K.">Results</a>
+              <a href="assets/figures/jsid-6.jpg" data-number="6" data-width="3465" data-height="1574"
+                data-caption="Absolute error in compensation data across methods on real OLED panels.">Error maps</a>
+            </div>
+            <a class="enlarge" href="assets/figures/jsid-1.jpg" aria-label="Enlarge figure 1">
+              <img src="assets/figures/jsid-1.jpg" width="3465" height="1797" alt="From a measured point spread function map to spatially adaptive deblurring and panel compensation." loading="lazy">
+            </a>
+            <figcaption aria-live="polite"><b>Fig. 1</b> <span>From a measured point spread function map to spatially adaptive deblurring and panel compensation.</span></figcaption>
+          </figure>
             <div class="options"><a href="https://doi.org/10.1002/jsid.70027">Journal article</a>
               <details>
                 <summary>Research details</summary>
                 <p>Defocus varies across a photographed display. DnSAD uses measured point spread functions and spatial attention to recover subtle brightness variations known as mura.</p>
                 <p>On real OLED panels, DnSAD achieved 36.41 dB PSNR and an MAE-MURA of 0.6474.</p>
-                <div class="links"><a href="assets/images/dnsad-framework.jpg">DnSAD framework</a>
+                <div class="links"><a href="assets/images/dnsad-results.jpg">Panel results</a>
+                  <a href="assets/images/dnsad-framework.jpg">DnSAD framework</a>
                 </div>
               </details>
             </div>
-          </div>
         </article>
         <article class="paper">
           <div>
             <p class="by">IEEE Signal Processing Letters · 2025</p>
             <h3><a href="https://doi.org/10.1109/LSP.2025.3621115">Intrinsic Decomposition-Based Curriculum Learning for Low-Light Image Enhancement</a></h3>
             <p>Jinah Kim, Geon-Ho Park, <b>Juhyun Bae</b>, Seung-Won Jung</p>
-            <a class="source" href="https://doi.org/10.1109/LSP.2025.3621115">Journal article</a>
           </div>
+          <figure class="gallery" aria-label="Low-light enhancement">
+            <div class="choices" role="group" aria-label="Figures for Low-light enhancement">
+              <a href="assets/figures/spl-3.jpg" data-number="3" data-width="2088" data-height="854"
+                data-caption="Low-light enhancement with ResCue on LOL-v2-real and FiveK." aria-current="true">Results</a>
+              <a href="assets/figures/spl-2.jpg" data-number="2" data-width="4271" data-height="1864"
+                data-caption="ResCue ranks image patches by residual magnitude to guide the training curriculum.">Method</a>
+              <a href="assets/figures/spl-1.jpg" data-number="1" data-width="1879" data-height="1324"
+                data-caption="Enhancement quality across five levels of residual, albedo and shading magnitude.">Analysis</a>
+            </div>
+            <a class="enlarge" href="assets/figures/spl-3.jpg" aria-label="Enlarge figure 3">
+              <img src="assets/figures/spl-3.jpg" width="2088" height="854" alt="Low-light enhancement with ResCue on LOL-v2-real and FiveK." loading="lazy">
+            </a>
+            <figcaption aria-live="polite"><b>Fig. 3</b> <span>Low-light enhancement with ResCue on LOL-v2-real and FiveK.</span></figcaption>
+          </figure>
+            <a class="source" href="https://doi.org/10.1109/LSP.2025.3621115">Journal article</a>
         </article>
         <p class="note">* Equal contribution</p>
+        <details class="domestic">
+          <summary>IEIE 2025 · Decoder layer analysis</summary>
+          <article class="paper">
+            <h3>Layer-wise Embedding Analysis of Multimodal Language Model Decoders for Visual Information Processing</h3>
+            <p><b>Juhyun Bae</b>, Seung-Won Jung</p>
+            <figure class="gallery" aria-label="Decoder layer analysis">
+            <div class="choices" role="group" aria-label="Figures for Decoder layer analysis">
+              <a href="assets/figures/ieie-1.png" data-number="1" data-width="590" data-height="354"
+                data-caption="A linear classifier probes the visual information retained at each decoder layer." aria-current="true">Method</a>
+              <a href="assets/figures/ieie-3.png" data-number="3" data-width="581" data-height="242"
+                data-caption="A t-SNE projection compares token embeddings from decoder layers 1 and 11.">Embeddings</a>
+            </div>
+            <a class="enlarge" href="assets/figures/ieie-1.png" aria-label="Enlarge figure 1">
+              <img src="assets/figures/ieie-1.png" width="590" height="354" alt="A linear classifier probes the visual information retained at each decoder layer." loading="lazy">
+            </a>
+            <figcaption aria-live="polite"><b>Fig. 1</b> <span>A linear classifier probes the visual information retained at each decoder layer.</span></figcaption>
+          </figure>
+          </article>
+        </details>
         <details>
           <summary>Earlier projects <span>2023 – 2024</span></summary>
           <article>
@@ -188,5 +240,17 @@
         <a href="#top">Back to top</a>
       </footer>
     </main>
+    <dialog id="viewer" aria-label="Enlarged paper figure">
+      <div class="tools">
+        <span></span>
+        <button type="button" data-step="-1">Previous</button>
+        <button type="button" data-step="1">Next</button>
+        <button type="button" id="zoom">Zoom in</button>
+        <a target="_blank" rel="noopener">Original</a>
+        <button type="button" autofocus>Close</button>
+      </div>
+      <div class="canvas" tabindex="0"><img alt=""></div>
+      <p></p>
+    </dialog>
   </body>
 </html>

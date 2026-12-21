@@ -37,39 +37,38 @@ section+section { margin-top: 52px }
 #news p+p { margin-top: 9px }
 time { font-size: 15px; font-variant-numeric: tabular-nums; color: #616161 }
 
-/* GoPro figure. Source coordinates use a 1040-unit reference width.
-   The first view is 262 units wide. Each detail is 146 units square. */
-.gallery { margin-bottom: 19px }
-.scenes:not([hidden]) { display: flex; gap: 18px; justify-content: flex-end }
-.publication-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 12px }
-.publication-head h2 { margin: 0 }
-button { background: none; padding: 7px 0; border: 0; font: inherit; font-size: 14px; color: #616161 }
-button[aria-pressed=true] { color: #191919; text-decoration: underline }
-.comparison {
-  --row: 2;
-  display: grid;
-  grid-template-columns: 1.79452fr repeat(3, 1fr);
-  gap: 4px;
-  color: #5b5b5b;
-  font-size: 13px;
-  cursor: zoom-in;
-}
-.comparison:hover { text-decoration: none }
-.crop { display: block; position: relative; overflow: hidden; aspect-ratio: 1; margin-bottom: 6px; --width: 146 }
-.comparison > :first-child .crop { --width: 262; --left: 3; aspect-ratio: 262/146 }
-.comparison > :nth-child(2) .crop { --left: 273 }
-.comparison > :nth-child(3) .crop { --left: 736 }
-.comparison > :nth-child(4) .crop { --left: 890 }
-.crop img {
-  position: absolute;
-  width: calc(104000% / var(--width));
-  left: calc(-100% * var(--left) / var(--width));
-  top: calc(-100% * (5 + 154 * var(--row)) / 146);
+.gallery { margin: 15px 0 12px }
+.choices { display: flex; flex-wrap: wrap; gap: 0 20px; margin-bottom: 10px }
+.choices a, .tools button { color: #595959; padding: 7px 0; font: inherit; font-size: 14px }
+.choices a[aria-current] { color: #151515; text-decoration: underline; text-underline-offset: 5px }
+.enlarge { cursor: zoom-in; display: block }
+.enlarge img { max-height: 510px; object-fit: contain }
+.gallery figcaption { display: flex; gap: 12px; margin-top: 12px; line-height: 1.45 }
+.gallery figcaption b { white-space: nowrap; font-weight: 500; color: #222 }
+#research .domestic article { display: block; margin-top: 20px }
+#research .domestic .enlarge { display: block; margin: 0; max-width: 590px }
+.tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0 22px; font-size: 14px }
+.tools button { background: none; border: 0; color: inherit; min-height: 44px }
+.tools span { margin-right: auto; font-weight: 600 }
+#viewer { width: min(96vw, 1800px); max-width: 100%; max-height: 98dvh; padding: 10px 24px 22px; border: 0 }
+#viewer::backdrop { background: rgb(0 0 0 / 65%) }
+#viewer p { font-size: 15px; margin-top: 14px }
+.canvas { margin-top: 8px; overflow: auto; max-height: 72dvh }
+.canvas img { max-height: 72dvh; object-fit: contain; cursor: zoom-in }
+.canvas img.zoomed { width: auto; min-width: 150%; max-height: none; cursor: zoom-out }
+html:has(dialog[open]) { overflow: hidden }
+@media(max-width: 620px) {
+  .choices { column-gap: 16px; margin-bottom: 6px }
+  .choices a { padding: 10px 0 }
+  #viewer { width: 100%; padding: 6px 12px 16px }
+  .tools { gap: 0 12px; font-size: 13px }
+  .tools button, .gallery figcaption { font-size: 13px }
+  .tools span { flex-basis: 100%; margin-top: 6px }
 }
 .paper { margin-bottom: 44px }
 .paper p, .source { font-size: 15px }
 .paper .by, .note, small, figcaption { font-size: 14px; color: #606060 }
-.paper figure:not(.gallery) { margin-bottom: 22px }
+
 .options, .source { margin-top: 10px }
 .source { display: inline-block }
 .options details[open] { width: 100% }
@@ -78,7 +77,7 @@ button[aria-pressed=true] { color: #191919; text-decoration: underline }
 #research > details { margin-top: 30px }
 summary span { margin-left: 12px }
 #research > details article { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center }
-#research > details figure a:not(:first-child) { display: inline-block; margin: 10px 0; font-size: 14px }
+#research > details:not(.domestic) figure a:not(:first-child) { display: inline-block; margin: 10px 0; font-size: 14px }
 .ledger article { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px }
 .ledger article+article { margin-top: 24px }
 .ledger article small { grid-column: 2; grid-row: 1; align-self: baseline }
@@ -112,11 +111,14 @@ footer > span { margin-right: auto }
   footer { font-size: 12px; gap: 10px; margin-top: 50px }
 }
 @media (max-width: 580px) {
-  .publication-head { margin-bottom: 5px }
-  .scenes:not([hidden]) { width: 100%; justify-content: space-between }
-  .scenes button { padding-block: 10px }
-  .comparison { grid-template-columns: repeat(3, 1fr); gap: 3px }
-  .comparison > :first-child { grid-column: 1/-1; font-size: 0 }
-  .comparison > :first-child .crop { margin-bottom: 0 }
   .paper { margin-bottom: 36px }
+}
+@media (max-width: 520px) {
+  .choices:has(a:nth-child(6)) {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+    column-gap: 10px;
+  }
+  .tools { justify-content: space-between; gap: 0 7px }
 }
