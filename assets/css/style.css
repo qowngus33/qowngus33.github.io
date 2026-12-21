@@ -87,7 +87,7 @@ html:has(dialog[open]) { overflow: hidden }
   .tools button, .gallery figcaption { font-size: 13px }
   .tools span { flex-basis: 100%; margin-top: 6px }
 }
-.paper { margin-bottom: 40px }
+.paper { margin-bottom: 45px }
 .paper h3 { font-size: 17px }
 .paper p { font-size: 14px }
 .paper .by, small, figcaption { font-size: 13px; color: #606060 }
@@ -129,7 +129,7 @@ footer > span { margin-right: auto }
   section+section { margin-top: 46px }
   h2 { font-size: 20px; margin-bottom: 17px; padding-bottom: 8px }
   h3 { font-size: 17px }
-  .paper { margin-bottom: 32px }
+  .paper { margin-bottom: 36px }
   .ledger article+article { margin-top: 17px }
   .ledger article { display: block }
   .ledger article h3 { margin: 4px 0 }

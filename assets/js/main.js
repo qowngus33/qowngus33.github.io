@@ -18,11 +18,40 @@ function displayLarge() {
   viewer.querySelector('.tools span').textContent = 'Fig. ' + item.dataset.number;
   viewer.querySelector('.tools a').href = item.href;
   viewer.querySelector('p').textContent = item.dataset.caption;
-  large.src = item.href;
+  // Show the inline image immediately, then upgrade without a blank frame.
+  large.src = activeGallery.querySelector('.enlarge img').src;
+  if (large.src !== item.href) {
+    const original = new Image();
+    original.src = item.href;
+    original.decode().then(() => {
+      if (viewer.open && activeGallery.contains(item) && item.hasAttribute('aria-current')) {
+        large.src = original.src;
+      }
+    }).catch(() => {}); // Keep the preview if the original is unavailable.
+  }
   large.alt = item.dataset.caption;
 }
 
-function selectFigure(gallery, item) {
+const pending = new WeakMap();
+const preview = item => item.dataset.preview || item.href;
+
+async function selectFigure(gallery, item) {
+  pending.set(gallery, item);
+  const next = new Image();
+  next.src = preview(item);
+  try {
+    await next.decode();
+  } catch {
+    next.src = item.href;
+    try {
+      await next.decode();
+    } catch {
+      if (pending.get(gallery) === item) pending.delete(gallery);
+      return;
+    }
+  }
+  if (pending.get(gallery) !== item) return;
+  pending.delete(gallery);
   const link = gallery.querySelector('.enlarge');
   const image = link.querySelector('img');
   const { number, caption, width, height } = item.dataset;
@@ -33,12 +62,48 @@ function selectFigure(gallery, item) {
   image.width = Number(width);
   image.height = Number(height);
   image.alt = caption;
-  image.src = item.href;
+  image.src = next.src;
   gallery.querySelector('figcaption b').textContent = 'Fig. ' + number;
   gallery.querySelector('figcaption span').textContent = caption;
+  if (viewer.open && gallery === activeGallery) displayLarge();
+}
+
+// Warm only visible galleries, one request at a time per paper.
+const connection = navigator.connection;
+const canPrefetch = !connection?.saveData && !/2g/.test(connection?.effectiveType);
+const observer = canPrefetch && 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    observer.unobserve(target);
+    warmGallery(target);
+  }
+});
+
+async function warmGallery(gallery) {
+  // Keep background transfers out of the first visible figure's way.
+  await gallery.querySelector('.enlarge img').decode().catch(() => {});
+  for (const item of gallery.querySelectorAll('.choices a:not([aria-current])')) {
+    const rect = gallery.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > innerHeight) {
+      observer.observe(gallery);
+      return;
+    }
+    const img = new Image();
+    img.fetchPriority = 'low';
+    img.src = preview(item);
+    await img.decode().catch(() => {}); // Retry on selection.
+  }
 }
 
 document.querySelectorAll('.gallery').forEach(gallery => {
+  const initial = gallery.querySelector('.enlarge img');
+  const fallback = () => {
+    const original = gallery.querySelector('.enlarge').href;
+    if (initial.src !== original) initial.src = original;
+  };
+  initial.addEventListener('error', fallback);
+  if (initial.complete && !initial.naturalWidth) fallback();
+  if (observer) observer.observe(gallery);
   gallery.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -56,9 +121,8 @@ document.querySelectorAll('.gallery').forEach(gallery => {
 
 function step(delta) {
   const items = [...activeGallery.querySelectorAll('.choices a')];
-  const index = items.findIndex(item => item.hasAttribute('aria-current'));
+  const index = items.indexOf(pending.get(activeGallery) || activeGallery.querySelector('[aria-current]'));
   selectFigure(activeGallery, items[(index + delta + items.length) % items.length]);
-  displayLarge();
 }
 
 viewer.querySelectorAll('[data-step]').forEach(button => {
