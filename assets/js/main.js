@@ -77,3 +77,43 @@ viewer.addEventListener('click', event => {
   if (event.clientX < rect.left || event.clientX > rect.right ||
       event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
 });
+
+// Keep the highlighted navigation link aligned with the visible section.
+const menu = [...document.querySelectorAll('header nav a')];
+const sections = menu.map(link => document.querySelector(link.hash));
+let selectedLink;
+let clickedSection;
+
+function updateNavigation() {
+  const threshold = Math.min(innerHeight * .22, 155);
+  let index = 0;
+  sections.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= threshold) index = i;
+  });
+
+  // Several destinations can share the same scroll position near the footer.
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+    const top = clickedSection?.getBoundingClientRect().top;
+    index = top >= 0 && top < innerHeight ? sections.indexOf(clickedSection) : sections.length - 1;
+  } else {
+    clickedSection = null;
+  }
+
+  if (selectedLink === menu[index]) return;
+  selectedLink?.removeAttribute('aria-current');
+  selectedLink = menu[index];
+  selectedLink.setAttribute('aria-current', 'location');
+}
+
+function followAnchor() {
+  clickedSection = sections.find(section => section.id === location.hash.slice(1));
+  updateNavigation();
+}
+
+menu.forEach(link => link.addEventListener('click', () => requestAnimationFrame(followAnchor)));
+window.addEventListener('hashchange', followAnchor);
+window.addEventListener('pageshow', followAnchor);
+window.addEventListener('scroll', updateNavigation, { passive: true });
+window.addEventListener('resize', updateNavigation);
+new ResizeObserver(updateNavigation).observe(document.querySelector('main'));
+followAnchor();

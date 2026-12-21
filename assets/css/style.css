@@ -2,11 +2,14 @@
 html { scroll-padding-top: 30px; --blue: #174fc5 }
 body, h1, h2, h3, p, figure { margin: 0 }
 body {
-  width: min(89%, 1160px);
+  --page: min(89%, 1160px);
+  --profile: 24%;
+  --inset: 64px;
+  width: var(--page);
   margin: auto;
-  padding: 64px 0 36px;
+  padding: var(--inset) 0 36px;
   display: grid;
-  grid-template-columns: 24% minmax(0, 1fr);
+  grid-template-columns: var(--profile) minmax(0, 1fr);
   column-gap: 7%;
   color: #1c1c1c;
   background: #fff;
@@ -27,9 +30,23 @@ h3 { font-size: 21px; font-weight: 500; letter-spacing: -.028em; margin: 6px 0 8
 p { text-wrap: pretty }
 .links, footer, .options { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; font-size: 15px }
 .links { margin-top: 16px }
-header { position: sticky; top: 48px; align-self: start }
+header { position: sticky; top: var(--inset); align-self: start }
+@media (min-width: 761px) {
+  header { max-height: calc(100dvh - var(--inset) - 15px); overflow: auto; padding-bottom: 8px }
+  header::after {
+    content: "";
+    position: fixed;
+    top: 48px;
+    bottom: 48px;
+    left: calc(50% - var(--page) * .26);
+    border-left: 1px solid #e5e5e5;
+    pointer-events: none;
+  }
+}
 header img { width: 134px }
-nav { display: grid; gap: 3px; margin-top: 40px; justify-items: start }
+nav { display: grid; gap: 9px; margin-top: 38px; justify-items: start }
+nav a { color: #696965; padding: 1px 0 }
+nav a[aria-current] { color: #171717; font-weight: 600 }
 #about p {
   max-width: 69ch;
   font-size: clamp(18px, 1.55vw, 21px);
@@ -90,9 +107,14 @@ summary span { margin-left: 12px }
 .ledger article p { grid-column: 1/-1; color: #555 }
 footer { margin-top: 76px; font-size: 14px }
 footer > span { margin-right: auto }
-@media (max-height: 575px) { header { position: static } }
+@media (min-width: 761px) and (max-height: 720px) {
+  body { --inset: 32px }
+  header::after { top: 25px; bottom: 25px }
+  nav { margin-top: 22px; gap: 4px }
+}
 @media (max-width: 1000px) {
-  body { column-gap: 4%; grid-template-columns: 26% minmax(0, 1fr) }
+  body { column-gap: 4%; --profile: 26% }
+  header::after { left: calc(50% - var(--page) * .24) }
   h1 { font-size: 29px }
 }
 @media (max-width: 760px) {
