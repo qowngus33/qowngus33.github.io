@@ -89,10 +89,9 @@ html:has(dialog[open]) { overflow: hidden }
 }
 .paper { margin-bottom: 40px }
 .paper h3 { font-size: 17px }
-.paper p, .source { font-size: 14px }
+.paper p { font-size: 14px }
 .paper .by, small, figcaption { font-size: 13px; color: #606060 }
 
-.source { display: inline-block; margin-top: 10px }
 .paper:last-of-type { margin-bottom: 20px }
 #research > details { margin-top: 24px }
 summary span { margin-left: 12px }
