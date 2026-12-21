@@ -30,8 +30,15 @@ p { text-wrap: pretty }
 header { position: sticky; top: 48px; align-self: start }
 header img { width: 134px }
 nav { display: grid; gap: 3px; margin-top: 40px; justify-items: start }
-#about p:first-child { font-size: clamp(26px, 2.35vw, 36px); letter-spacing: -.042em; line-height: 1.17; max-width: 38ch }
-#about p+p { margin-top: 17px; font-size: 17px; max-width: 65ch }
+#about p {
+  max-width: 69ch;
+  font-size: clamp(18px, 1.55vw, 21px);
+  line-height: 1.52;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+#about p span { white-space: nowrap }
+#about { padding-top: 3px }
 section+section { margin-top: 52px }
 #news p { display: grid; grid-template-columns: 94px 1fr; gap: 10px; align-items: baseline }
 #news p+p { margin-top: 9px }
@@ -95,9 +102,8 @@ footer > span { margin-right: auto }
   h1 span { display: inline; margin: 0 0 0 6px; font-size: 14px }
   header .links { margin-top: 4px }
   nav { display: none }
-  #about { margin-top: 28px }
-  #about p:first-child { font-size: 24px }
-  #about p+p { font-size: 16px; margin-top: 14px }
+  #about { margin-top: 25px; padding-top: 0 }
+  #about p { font-size: 18px; line-height: 1.5; letter-spacing: -.014em; text-wrap: pretty }
   #news p { grid-template-columns: 73px 1fr; font-size: 15px }
   time { font-size: 13px }
   section+section { margin-top: 39px }
