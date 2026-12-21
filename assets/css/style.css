@@ -45,8 +45,6 @@ time { font-size: 15px; font-variant-numeric: tabular-nums; color: #616161 }
 .enlarge img { max-height: 510px; object-fit: contain }
 .gallery figcaption { display: flex; gap: 12px; margin-top: 12px; line-height: 1.45 }
 .gallery figcaption b { white-space: nowrap; font-weight: 500; color: #222 }
-#research .domestic article { display: block; margin-top: 20px }
-#research .domestic .enlarge { display: block; margin: 0; max-width: 590px }
 .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0 22px; font-size: 14px }
 .tools button { background: none; border: 0; color: inherit; min-height: 44px }
 .tools span { margin-right: auto; font-weight: 600 }
@@ -77,7 +75,7 @@ html:has(dialog[open]) { overflow: hidden }
 #research > details { margin-top: 30px }
 summary span { margin-left: 12px }
 #research > details article { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center }
-#research > details:not(.domestic) figure a:not(:first-child) { display: inline-block; margin: 10px 0; font-size: 14px }
+#research > details figure a:not(:first-child) { display: inline-block; margin: 10px 0; font-size: 14px }
 .ledger article { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px }
 .ledger article+article { margin-top: 24px }
 .ledger article small { grid-column: 2; grid-row: 1; align-self: baseline }
@@ -114,11 +112,6 @@ footer > span { margin-right: auto }
   .paper { margin-bottom: 36px }
 }
 @media (max-width: 520px) {
-  .choices:has(a:nth-child(6)) {
-    display: grid;
-    grid-template-columns: auto auto auto;
-    justify-content: space-between;
-    column-gap: 10px;
-  }
+  .choices { column-gap: 13px }
   .tools { justify-content: space-between; gap: 0 7px }
 }
