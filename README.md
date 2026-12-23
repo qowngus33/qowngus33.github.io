@@ -4,6 +4,14 @@
 
 My research spans image restoration and generation. The portfolio pairs papers with figures and visual comparisons, including work on motion blur, display compensation, and low-light enhancement.
 
+## Selected research
+
+| Topic | Paper | Materials |
+| --- | --- | --- |
+| Motion blur augmentation | [BlurAug · ICLR 2027](https://openreview.net/forum?id=JKleuAE2gx) | [Reference implementation](https://github.com/qowngus33/BlurAug) · [Trajectory comparisons](assets/figures/iclr-4.png) |
+| Display compensation | [DnSAD · JSID 2026](https://doi.org/10.1002/jsid.70027) | [Method overview](assets/figures/jsid-1.jpg) |
+| Low-light enhancement | [Intrinsic decomposition · IEEE SPL 2025](https://doi.org/10.1109/LSP.2025.3621115) | [Publication gallery](https://qowngus33.github.io/#research) |
+
 ## Two ways to explore
 
 - **[Research](index.html)** — browse publications, inspect figures, and follow links to the papers.
